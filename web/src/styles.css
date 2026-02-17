@@ -1,0 +1,159 @@
+.root { background: linear-gradient(180deg,#f8fafc,#f3f6fb); min-height:100vh; padding:24px 12px }
+body { font-family: Inter, system-ui, Arial; margin: 0; background: transparent; color: #202124 }
+.page { max-width: 980px; margin: 0 auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); animation:page-in .18s ease both; min-height: calc(100vh - 35px); height: auto; position:relative; z-index:0 }
+@keyframes page-in { from { opacity:0; transform: translateY(6px) } to { opacity:1; transform: translateY(0) } }
+header { display:flex; justify-content:space-between; align-items:center }
+.header-actions { display:flex; align-items:center; gap:8px }
+.header-actions .count { color:#666; font-size:14px }
+.list ul { list-style: none; padding:0 }
+.list li { padding:8px 0; border-bottom:1px solid #eee }
+.form { margin-top: 18px }
+.form label { display:block; margin-bottom:0; font-weight:600; color:#0b1220 }
+.form input, .form textarea, input, textarea { display:block; width:100%; padding:12px 14px; margin:6px 0 2px 0; border-radius:10px; border:1px solid #e6e9ef; box-sizing:border-box; background:#fbfcfe }
+.form input::placeholder, .form textarea::placeholder, input::placeholder, textarea::placeholder { color:#9aa3b2 }
+.form input[aria-invalid="true"], .form textarea[aria-invalid="true"] { border-color:#b00020; box-shadow:0 6px 18px rgba(176,0,32,0.06); }
+/* global invalid inputs (also outside .form) */
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color:#b00020 !important; box-shadow:0 6px 18px rgba(176,0,32,0.06) !important }
+.form input:focus, .form textarea:focus, input:focus, textarea:focus { outline:none; border-color:#7aa7ff; box-shadow:0 8px 24px rgba(122,167,255,0.12); transform:translateY(-1px); }
+.form button { background:#0066cc; color:#fff; padding:10px 14px; border:0; border-radius:8px; cursor:pointer; transition:transform .14s cubic-bezier(.2,.9,.2,1), box-shadow .14s }
+.form button:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(3,102,214,0.12); background:#005bb5 }
+
+/* Ensure primary buttons inside forms are yellow (higher specificity) */
+.form .btn.primary { background:#ffd400; color:#111 !important; box-shadow:0 10px 30px rgba(255,212,36,0.14); }
+.form .btn.primary:hover { filter:brightness(0.98); transform:translateY(-3px) }
+.btn { padding:10px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:700; box-shadow:none; transition:background .14s ease, transform .14s ease, color .14s ease }
+.btn.primary { background:#ffd400; color:#111; box-shadow:0 8px 20px rgba(255,212,36,0.14) }
+.btn.secondary { background:#f4f6f8; color:#111; border:1px solid #e6e9ef }
+.btn.primary:hover { transform:translateY(-3px); filter:brightness(0.98) }
+.btn.secondary:hover { transform:translateY(-2px); background:#2f3a45; color:#fff; box-shadow:0 10px 30px rgba(15,20,30,0.12); filter:none }
+.msg { margin-top:8px; color:#333 }
+.error { color:#b00020; font-size:13px; margin-top:2px; margin-bottom:6px; line-height:1.1 }
+.small { color:#666; font-size:14px }
+.card { background:#fff; border:1px solid #f0f3f7; border-radius:12px; padding:14px; transition:transform .14s ease, box-shadow .14s ease }
+.card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(12,20,40,0.08) }
+
+/* Layout: list + detail for larger screens */
+.layout { display:flex; gap:20px; }
+.layout .left { flex:1; }
+.layout .right { flex:1; border-left:1px solid #eee; padding-left:20px }
+.list li { padding:12px; border:1px solid #f0f0f0; border-radius:8px; margin-bottom:10px; background:#fff }
+
+.form h2 { margin-top:0; font-size:20px; letter-spacing:-0.2px }
+.form h2, h1, h3 { color:#0f1724 }
+.detail img { border-radius:8px; background:#f2f4f7 }
+
+/* Detail view specific */
+.detail-header { display:flex; align-items:center; justify-content:space-between; padding-bottom:8px }
+.back-button { background:#fff; border:1px solid #e6e9ef; width:40px; height:40px; border-radius:999px; display:inline-flex; align-items:center; cursor:pointer; box-shadow:0 6px 20px rgba(12,18,30,0.06) }
+.back-button svg { display:block }
+.bank-logo { font-weight:900; font-size:20px; text-align:center }
+.header-spacer { width:60px }
+
+.detail-container { max-width:720px; margin: 12px auto; padding: 12px; display:flex; flex-direction:column; gap:18px }
+
+.form .field { display:flex; flex-direction:column; gap:6px }
+.form .field:last-child { margin-bottom:0 }
+.detail-id { font-size:34px; font-weight:900; color:#0b1220 }
+.detail-name { font-size:20px; font-weight:700; color:#0f1724 }
+.detail-image-wrap { display:flex; justify-content:center; align-items:center; }
+.detail-image { width:220px; height:220px; object-fit:cover; border-radius:12px; background:#f2f4f7 }
+.detail-image.placeholder { width:220px; height:220px; display:flex; align-items:center; justify-content:center; background:#f4f6f8; color:#6b7280; border-radius:12px; font-weight:600 }
+.detail-desc { color:#111827; line-height:1.5; margin-top:6px }
+.detail-dates { color:#6b7280; font-size:14px; display:flex; flex-direction:column; gap:4px }
+
+.detail-actions { display:flex; flex-direction:column; gap:10px; margin-top:12px }
+.btn.full { width:100%; padding:14px 16px; border-radius:10px }
+.btn.danger { background:#d9534f; color:#fff; box-shadow:0 8px 20px rgba(217,83,79,0.12) }
+
+/* prevent modal from creating large white area: ensure fixed overlay not affecting flow */
+.modal { position:fixed; inset:0; display:flex; align-items:flex-end; justify-content:center; background:rgba(0,0,0,0.72); z-index:2147483647; overflow:hidden }
+
+/* Full-height bottom sheet on small devices, responsive to center on larger screens */
+.modal .sheet {
+	position:fixed;
+	left:12px;
+	right:12px;
+	bottom:12px;
+	/* use automatic width while keeping safe side margins */
+	width:auto;
+	max-width:720px;
+	margin:0 12px;
+	box-sizing:border-box;
+	background:#fff;
+	border-radius:12px 12px 8px 8px;
+	padding:12px 16px 18px;
+	box-shadow:0 -18px 40px rgba(8,16,32,0.18);
+	transform:translateY(100%);
+	animation:sheet-in .28s forwards ease-out;
+	height:auto;
+	max-height:calc(100vh - 48px);
+	overflow:auto;
+	z-index:2147483648;
+}
+.modal .sheet::before { content: ''; display:block; width:44px; height:6px; background:#eef0f3; border-radius:999px; margin:8px auto 10px auto }
+
+@media (min-width:720px) {
+	.modal .sheet {
+		left:50%;
+		right:auto;
+		transform: translateX(-50%) translateY(100%);
+		width:auto;
+		max-width:720px;
+		height:auto;
+		max-height:75vh;
+		border-radius:12px;
+	}
+	.modal .sheet::before { margin-top:10px }
+}
+
+/* responsive tweaks */
+@media (max-width:720px) {
+	.detail-container { padding:10px }
+	.detail-image, .detail-image.placeholder { width:180px; height:180px }
+	.detail-id { font-size:28px }
+}
+
+/* subtle page fade */
+.page { opacity:1 }
+
+/* Header styles */
+header { padding-bottom:6px }
+header > div:first-child { font-weight:900; font-size:22px; letter-spacing:-0.4px }
+
+/* Floating add button */
+.btn.primary[style] { box-shadow:0 18px 40px rgba(255,212,36,0.16) }
+
+/* Floating add button (FAB) - default: fixed floating on desktop */
+.btn.primary.fab {
+	position:fixed;
+	right:20px;
+	bottom:20px;
+	padding:14px 18px;
+	border-radius:999px;
+	box-shadow:0 18px 40px rgba(255,212,36,0.16);
+}
+
+/* On small screens, make the FAB span full width with safe margins */
+@media (max-width:720px) {
+	.btn.primary.fab {
+		left:12px;
+		right:12px;
+		width:calc(100% - 24px);
+		border-radius:10px;
+		padding:14px 16px;
+	}
+}
+
+@keyframes sheet-in { from { transform:translateY(100%) } to { transform:translateY(0%) } }
+.sheet .actions { display:flex; gap:8px; margin-top:12px }
+.sheet .confirm { background:#ffd400; border-radius:8px; padding:10px; width:100%; border:0; color:#111; cursor:pointer }
+.sheet .cancel { background:#eef0f3; border-radius:8px; padding:10px; width:100%; border:0; cursor:pointer }
+
+/* Prevent background scroll while modal is open */
+body.modal-open { height:100vh; overflow:hidden; }
+
+/* Responsive: stack on small screens */
+@media (max-width:720px) {
+	.layout { flex-direction:column }
+	.layout .right { border-left:0; padding-left:0 }
+}
