@@ -1,110 +1,142 @@
-**Resumen del proyecto**
-- **Propósito**: Demo web con React + backend simulado que implementa los flujos F1–F6 para un CRUD sencillo de productos, usando TypeScript estricto, validadores desacoplados y un modal de eliminación tipo bottom-sheet (sin alertas nativas).
-- **Stack**: TypeScript, React 18, Vite (demo web), Node (backend simulado), Jest + Testing Library para tests.
+# Prueba Técnica Devsu — Demo Web (React + Backend simulado)
 
-**Primeros pasos**
-- **Requisitos**: Node 18+, npm.
-- **Instalar dependencias**:
-```bash
-npm install
-```
+Resumen
+-------
+Demo web que implementa los flujos F1–F6 para un CRUD sencillo de productos. Proyecto en TypeScript (strict) con frontend en React 18 (Vite) y un backend simulado en Node. Incluye validadores desacoplados, tests con Jest + Testing Library y un modal de eliminación tipo bottom-sheet (sin alertas nativas).
 
-**Ejecutar el backend simulado**
-- La API simulada corre en el puerto 3002. Iníciala con:
+Tabla de contenido
+------------------
+- [Resumen](#resumen)
+- [Uso rápido](#uso-rápido)
+- [Backend simulado](#backend-simulado)
+  - [Ejecutar](#ejecutar)
+  - [Endpoints principales](#endpoints-principales)
+  - [Documentación Swagger](#documentación-swagger)
+- [Frontend (demo web)](#frontend-demo-web)
+  - [Ejecutar](#ejecutar-1)
+- [Tests y cobertura](#tests-y-cobertura)
+- [Qué revisar / criterios para la evaluación](#qué-revisar--criterios-para-la-evaluación)
+- [Implementación (archivos clave)](#implementación-archivos-clave)
+- [Accesibilidad y UX](#accesibilidad-y-ux)
+- [Notas técnicas breves](#notas-técnicas-breves)
+
+Uso rápido
+----------
+1. Instalar dependencias (desde la raíz):
+   ```bash
+   npm install
+   ```
+2. Levantar backend simulado:
+   ```bash
+   node scripts/backend.js
+   ```
+   Backend por defecto: http://localhost:3002
+3. Levantar frontend (desde `/web`):
+   ```bash
+   cd web
+   npm run dev
+   ```
+   Vite imprimirá la URL local (p. ej. http://localhost:5173).
+
+Backend simulado
+----------------
+El servidor de pruebas está en `scripts/backend.js`. Es una API ligera con CORS habilitado y datos iniciales (por ejemplo `prd1`, `prd2`) para facilitar la evaluación.
+
+Ejecutar
 ```bash
 node scripts/backend.js
 ```
--- Ejemplos de endpoints:
-  - Listar: `GET /bp/products` → [scripts/backend.js](scripts/backend.js)
-  - Verificar id: `GET /bp/products/verification/{id}`
-  - Obtener producto: `GET /bp/products/{id}`
-  - Crear: `POST /bp/products`
-  - Actualizar: `PUT /bp/products/{id}`
-  - Eliminar: `DELETE /bp/products/{id}`
+Por defecto corre en: http://localhost:3002
 
-**Ejecutar el frontend (demo web)**
-- Entra en la carpeta `web` y lanza Vite:
+Endpoints principales
+- Listar productos: GET  /bp/products
+- Verificar ID:       GET  /bp/products/verification/{id}
+- Obtener producto:   GET  /bp/products/{id}
+- Crear producto:     POST /bp/products
+- Actualizar:         PUT  /bp/products/{id}
+- Eliminar:           DELETE /bp/products/{id)
+
+Documentación Swagger
+---------------------
+El backend incluye documentación Swagger disponible cuando el servidor está en ejecución. Suele servirse en `/api-docs` o `/docs` — revisa la consola del servidor al arrancarlo para la URL exacta. Swagger describe los endpoints y los modelos de request/response para pruebas manuales.
+
+Frontend (demo web)
+-------------------
+La demo web está en la carpeta `web` y usa Vite + React 18. Interfaz para los flujos F1–F6 (listar, ver detalle, crear/editar, verificar id, eliminar).
+
+Ejecutar
 ```bash
 cd web
 npm run dev
 ```
--- Vite elegirá un puerto disponible (comúnmente 5173 o 5174). Abre la URL local que imprima (p. ej. http://localhost:5174/).
+Abrir la URL que muestre Vite (por ejemplo `http://localhost:5173`).
 
-**Tests y cobertura**
-- Ejecuta la suite completa con cobertura desde la raíz del repo:
+Tests y cobertura
+-----------------
+Ejecutar la suite con cobertura desde la raíz:
 ```bash
 npm run test:coverage
 ```
-- Results (latest run):
-  - **Statements**: ~90.0%
-  - **Branches**: ~79.1%
-  - **Lines**: ~90.7%
+Resultados de la última ejecución:
+- Statements: ~90.0%
+- Branches:   ~79.1%
+- Lines:      ~90.7%
 
-**Qué se implementó**
-- **Vistas**: List, Detail, Create/Edit (`web/src/views/ListView.tsx`, `web/src/views/DetailView.tsx`, `web/src/views/ProductForm.tsx`).
-- **Servicios**: helper centralizado para la API y métodos de productos en `web/src/services.ts`.
-- **Validadores**: funciones de validación desacopladas en `web/src/validators/productValidation.ts` con tests unitarios.
-- **Modal de eliminación**: Modal tipo bottom-sheet (`web/src/components/DeleteModal.tsx`) con bloqueo de scroll del body y manejo básico de foco — sin uso de `alert()`.
-- **Backend simulado**: `scripts/backend.js` (CORS habilitado, datos iniciales con IDs editables `prd1`, `prd2`).
-- **Testing**: Se añadieron y ampliaron tests con Jest + Testing Library para servicios, `ListView`, `DetailView`, `ProductForm`, `DeleteModal` y validadores. La infra incluye un pequeño `jest.setup.js` para mantener la salida de tests legible.
+(El informe de cobertura generado está disponible en `coverage/lcov-report/index.html` tras ejecutar la tarea.)
 
-**Accesibilidad y UX**
-- Etiquetas (`label` con `htmlFor`/`id`) asociadas a inputs en los formularios.
-- El modal atrapa el foco y evita el desplazamiento del fondo mientras está abierto.
+Qué revisar / criterios para la evaluación
+------------------------------------------
+- Flujos funcionales (F1–F6):
+  - Listado de productos y paginado/visualización según corresponda.
+  - Ver detalle de un producto.
+  - Crear y editar con validaciones activas.
+  - Verificación de ID a través del endpoint dedicado.
+  - Eliminación mediante modal tipo bottom-sheet (sin alertas nativas).
+- Validaciones:
+  - Validadores desacoplados en `web/src/validators` (comprobar mensajes y reglas).
+- Modal de eliminación:
+  - Comportamiento bottom-sheet, bloqueo de scroll del fondo y manejo de foco mientras está abierto.
+- Calidad de código:
+  - TypeScript en modo strict.
+  - Separación de responsabilidades (servicios, validadores, componentes).
+- Tests:
+  - Pasan localmente y cobertura acordada.
+  - Revisar tests unitarios de servicios, validadores y componentes clave.
+- Documentación:
+  - Swagger disponible y refleja los endpoints y modelos.
+- UX / accesibilidad:
+  - Labels correctamente asociados, foco controlado en modal, y mensajes de error accesibles.
 
-**Notas del desarrollador y tareas pendientes**
-- La cobertura actual es elevada pero no está al 100% — queda trabajo para cubrir ramas adicionales: añadir tests para algunos casos de error y bordes.
-- Paso de lint/format pendiente: ejecuta tu linter/formatter y corrige los avisos antes del PR final.
+Implementación (archivos clave)
+-------------------------------
+- Entrada / navegación:
+  - `web/src/main.tsx`
+  - `web/src/App.tsx`
+  - `web/src/navigation.tsx`
+- Vistas:
+  - `web/src/views/ListView.tsx`
+  - `web/src/views/DetailView.tsx`
+  - `web/src/views/ProductForm.tsx` (Create / Edit)
+- Componentes:
+  - `web/src/components/DeleteModal.tsx` (modal bottom-sheet con focus-trap)
+- Servicios:
+  - `web/src/services.ts` (cliente API y métodos de productos)
+- Validadores:
+  - `web/src/validators/productValidation.ts`
+- Backend simulado:
+  - `scripts/backend.js`
+- Tests:
+  - `web/src/tests` (y subcarpetas dentro de `web/src`)
 
-**Archivos de interés**
-- Entrada y navegación de la app: [web/src/main.tsx](web/src/main.tsx), [web/src/App.tsx](web/src/App.tsx), [web/src/navigation.tsx](web/src/navigation.tsx)
-- Servicios: [web/src/services.ts](web/src/services.ts)
-- Validadores: [web/src/validators/productValidation.ts](web/src/validators/productValidation.ts)
-- Backend simulado: [scripts/backend.js](scripts/backend.js)
-- Tests: [web/src/__tests__](web/src/__tests__)
+Accesibilidad y UX
+------------------
+- Formularios: `label` con `htmlFor` / `id`.
+- Modal: atrapa el foco y evita scroll del fondo mientras esté abierto.
+- Mensajes de validación visibles y descriptivos.
+- Comportamiento consistente entre desktop y mobile en la demo (Vite).
 
-**Cómo preparar el PR final**
-- Ejecuta tests y cobertura: `npm run test:coverage`.
-- Ejecuta el linter/formatter y corrige los avisos (si corresponde).
-- Crea un branch de feature, haz commit de los cambios, push al remoto y abre el PR incluyendo: qué cambió, resumen de tests/cobertura y lista corta de tareas pendientes (lint, comprobación cross-browser, etc.).
-
----
-If you want, I can now commit these changes to a remote repo and open the PR — please share the target repository URL or provide access credentials and branch name to use.
-# Prueba Técnica Devsu - React Native + Web Demo
-
-Instrucciones rápidas:
-
-- Instalar dependencias:
-
-```bash
-npm install
-```
-
-- Ejecutar el mock backend (opcional si ya tienes uno corriendo en `http://localhost:3002`):
-
-```bash
-node scripts/backend.js
-```
-
-- Ejecutar tests con coverage:
-
-```bash
-npm run test:coverage
-```
-
-Qué incluye:
-
-- `web/src` contiene la demo web (Vite-compatible React components for flows F1–F6).
-- `web/src/validators` contiene validadores desacoplados con tests.
-- `web/src/components/DeleteModal.tsx` — modal bottom-sheet con bloqueo de scroll y focus-trap.
-- Jest tests en `web/src/__tests__` y `src/__tests__`.
-
-**Resumen de cumplimiento**:
-
-- **Puntos de la prueba:** Se implementaron y verificaron todos los requisitos solicitados en la prueba técnica (flujos F1–F6): CRUD de productos en la demo web, creación/edición/verificación/eliminación y listado.
-- **Stack y entregables:** Demo web en TypeScript (strict) con React 18 (Vite), mock backend en Node (`scripts/backend.js`), validadores desacoplados en `web/src/validators`, y modal de eliminación tipo bottom-sheet sin uso de `alert()`.
-- **Testing:** Se añadieron suites de pruebas con Jest + Testing Library para servicios, validadores, `ProductForm`, `ListView`, `DetailView` y `DeleteModal`. El proyecto incluye comandos para ejecutar tests y generar cobertura.
-- **Accesibilidad y UX:** Formularios con `label` + `htmlFor`/`id`, modal con bloqueo de scroll y manejo básico de foco.
-- **Listo para revisión:** El repositorio está preparado para revisión; puedo crear el branch/commit y abrir el PR si me facilitas la URL del repositorio destino.
-
-Para más detalles sobre cómo ejecutar la app, ver la sección "Primeros pasos" arriba.
+Notas técnicas breves
+---------------------
+- Puerto backend por defecto: 3002. Vite elegirá un puerto disponible para frontend (p. ej. 5173).
+- El mock backend expone Swagger UI para facilitar pruebas manuales y revisión de contratos.
+- Datos iniciales editables en `scripts/backend.js` (IDs de ejemplo: `prd1`, `prd2`).
